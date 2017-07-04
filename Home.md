@@ -111,7 +111,12 @@ The resource usage for the various DSPBA design blocks targeted to Arria 10 (Dev
 | ------------------ | ------------------ | ------------------ |
 | QRD(All paths) | 357.53MHz | 400MHz |
 
+### System Integration
 
+QRD Matrix inversion IP can be integrated with Avalon Streaming interface compliant blocks supporting backpressure. Refer the system given below:
 
+![System Integration](https://github.com/OpenSourceRemoteRadio/QRD/blob/master/doc/images/system_integration.jpg)
+
+Input streaming block streams input matrix to be inverted when qrd_matrix_inversion block asserts Sink_Ready to the input streaming block. Computed inverse matrix elements are streamed to output processing block when Source_Ready is asserted by the output processing block. size port should be driven with size of the matrix to be inverted.
 
 
